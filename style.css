@@ -328,3 +328,6 @@ footer {
         word-break: break-all;
     }
 }
+
+.price s { font-size: 0.8rem; opacity: 0.55; margin-left: 6px; }
+.status-bar.launch { margin: 0 0 25px; white-space: normal; animation: none; border-right: none; }
