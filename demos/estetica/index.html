@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Alma · Estética en Villa Carlos Paz</title>
+<meta name="claude:search" content="Sitio web demo de un estudio de belleza con fotos reales y efecto de scroll 3D: la portada se inclina en perspectiva al bajar y un mazo de fotos de pestañas, uñas y tratamiento facial se despliega carta por carta. Incluye servicios con precios, formulario de turnos por WhatsApp y ubicación, en tonos rosados claros.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6f3;--bg2:#f3e4dd;--ink:#2b1a22;--mut:#6e5a63;--acc:#c2185b;--acc2:#e8a0a8;--line:rgba(43,26,34,.12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip;background:var(--bg)}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1;margin:0 0 .3em}
+h2{font-size:clamp(46px,7vw,92px)}
+em{font-style:italic;color:var(--acc)}
+.k{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0 0 16px}
+a{color:inherit}
+img{display:block;max-width:100%}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;transition:transform .3s,background .3s;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{transform:translateY(-2px);background:var(--acc)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding:0 24px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<style>
+#splash{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;place-items:center;animation:sp 0s 4.5s forwards;transition:opacity .9s}
+#splash.out{opacity:0;pointer-events:none}
+@keyframes sp{to{opacity:0;visibility:hidden}}
+#splash span{font-family:"Instrument Serif",serif;font-size:clamp(40px,7vw,64px);font-style:italic;opacity:0;animation:si 1s .15s forwards}
+@keyframes si{to{opacity:1}}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .4s}
+nav.solid{background:rgba(251,246,243,.8);backdrop-filter:blur(14px)}
+nav .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+nav b{font-family:"Instrument Serif",serif;font-size:30px;font-weight:400;font-style:italic}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--mut);font-size:15px}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:820px){nav ul{display:none}}
+@media(max-width:520px){nav b{font-size:24px}nav .btn{min-height:40px;padding:0 16px;font-size:14px;white-space:nowrap}nav .w{min-height:64px}}
+.demo{position:fixed;bottom:14px;left:14px;z-index:40;font-size:12px;color:var(--mut);background:rgba(251,246,243,.8);padding:6px 10px;border-radius:8px;backdrop-filter:blur(6px)}
+/* tilting hero */
+.hero{height:200vh;position:relative}
+.hero .stick{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1100px;display:flex;align-items:center}
+.hero .ph{position:absolute;inset:0;background:url(img/hero.jpg) 70% center/cover;transform-origin:50% 100%;will-change:transform;border-radius:0}
+.hero .cnt{position:relative;width:100%;will-change:transform,opacity}
+.hero h1{font-size:clamp(54px,7.6vw,112px);max-width:8ch;letter-spacing:-.01em}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(251,246,243,.95) 0%,rgba(251,246,243,.75) 32%,rgba(251,246,243,0) 58%)}
+.hero .cnt{padding-top:60px}
+.hero p{max-width:30ch;font-size:clamp(17px,2vw,20px);color:var(--mut);margin:0 0 28px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:700px){.hero .ph{background-position:80% center}.hero .ph::after{background:linear-gradient(180deg,rgba(251,246,243,.55),rgba(251,246,243,.92))}}
+</style>
+<div id="splash"><span>Studio Alma</span></div>
+<nav id="nav"><div class="w"><b>Studio Alma</b><ul><li><a href="#servicios">Servicios</a></li><li><a href="#turno">Turnos</a></li><li><a href="#ubicacion">Ubicación</a></li></ul><a class="btn" href="#turno">Pedir turno</a></div></nav>
+<div class="demo">Demo · datos de ejemplo</div>
+<main>
+<section class="hero" id="hero"><div class="stick">
+<div class="ph" id="hph"></div>
+<div class="cnt" id="hcnt"><div class="w">
+<p class="k">Estética · Villa Carlos Paz</p>
+<h1>Tu momento <em>de pausa</em>.</h1>
+<p>Cejas, pestañas, uñas y tratamientos faciales en el centro. Turnos en minutos por WhatsApp.</p>
+<div class="acts"><a class="btn" href="#turno">Reservar turno</a><a class="btn ghost" href="#servicios">Ver servicios</a></div>
+</div></div>
+</div></section>
+
+<style>
+.deck{height:360vh;position:relative;background:var(--bg2)}
+.deck .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:40px;max-width:1240px;margin:0 auto;padding:0 24px;perspective:1400px}
+.deck .txt{position:relative;min-height:260px}
+.deck .t{position:absolute;inset:0;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.deck .t.on{opacity:1;transform:none}
+.deck .t p{color:var(--mut);font-size:19px;max-width:36ch}
+.deck .t h2{font-size:clamp(44px,6vw,80px)}
+.cards{position:relative;height:min(70vh,620px);transform-style:preserve-3d}
+.cards figure{position:absolute;inset:0;margin:0;border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(43,26,34,.25);will-change:transform,opacity;background:#fff}
+.cards img{width:100%;height:100%;object-fit:cover}
+.cards .n{position:absolute;top:18px;left:18px;background:rgba(255,255,255,.85);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
+@media(max-width:800px){.deck .stick{grid-template-columns:minmax(0,1fr);align-content:center;gap:20px}.cards{height:42vh}.deck .txt{min-height:250px}}
+</style>
+<section class="deck" id="deck"><div class="stick">
+<div class="txt" id="dtxt">
+<div class="t on"><p class="k">01 · Pestañas</p><h2>Mirada <em>sin máscara</em>.</h2><p>Extensiones pelo a pelo y lifting, con productos que cuidan tu pestaña natural.</p></div>
+<div class="t"><p class="k">02 · Uñas</p><h2>Manos <em>prolijas</em> por semanas.</h2><p>Esmaltado semipermanente, kapping y nail art, con estética impecable.</p></div>
+<div class="t"><p class="k">03 · Facial</p><h2>Piel que <em>respira</em>.</h2><p>Limpieza profunda, hidratación y máscaras según tu tipo de piel.</p></div>
+</div>
+<div class="cards" id="cards">
+<figure><img src="img/pestanas.jpg" alt="Aplicación de extensiones de pestañas"><span class="n">01 · Pestañas</span></figure>
+<figure><img src="img/unas.jpg" alt="Uñas con esmaltado nude"><span class="n">02 · Uñas</span></figure>
+<figure><img src="img/facial.jpg" alt="Tratamiento facial con máscara"><span class="n">03 · Facial</span></figure>
+</div>
+</div></section>
+
+<style>
+.sec{padding:16vh 0}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0 56px;margin-top:30px;border-top:1px solid var(--line)}
+.sv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.sv b{font-family:"Instrument Serif",serif;font-size:30px;font-weight:400}
+.sv em{font-style:normal;font-weight:700;color:var(--acc);font-size:18px;align-self:center}
+.sv span{grid-column:1/-1;color:var(--mut);font-size:15px}
+</style>
+<section class="sec" id="servicios"><div class="w">
+<p class="k reveal">Servicios</p>
+<h2 class="reveal">La carta <em>completa</em>.</h2>
+<p class="reveal" style="color:var(--mut);font-size:14px">Servicios y precios de ejemplo.</p>
+<div class="list" id="list"></div>
+</div></section>
+
+<style>
+.turno{background:var(--ink);color:#fff;padding:16vh 0;position:relative;overflow:hidden}
+.turno .pbg{position:absolute;inset:-20% 0;background:url(img/facial.jpg) center/cover;opacity:.18;will-change:transform}
+.turno .w{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.turno em{color:var(--acc2)}
+form{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);border-radius:24px;padding:28px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+select,input{min-height:50px;border-radius:12px;border:0;padding:0 14px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.turno .btn{background:var(--acc)}
+@media(max-width:800px){.turno .w{grid-template-columns:minmax(0,1fr)}}
+.loc .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.loc .ph{border-radius:24px;overflow:hidden;aspect-ratio:4/3}
+.loc .ph img{width:100%;height:100%;object-fit:cover}
+@media(max-width:800px){.loc .w{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<section class="turno" id="turno"><div class="pbg" data-par="0.2"></div><div class="w">
+<div class="reveal"><p class="k" style="color:var(--acc2)">Turnos</p><h2>Pedí tu turno <em>en un minuto</em>.</h2><p style="opacity:.8">Elegí el servicio y el día. Se abre WhatsApp con el mensaje listo para enviar.</p></div>
+<form id="f" class="reveal">
+<label>Servicio<select id="srv"></select></label>
+<label>Día preferido<select id="dia"><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option></select></label>
+<label>Tu nombre<input id="nom" autocomplete="given-name"></label>
+<a class="btn" id="go" href="https://wa.me/5493541000000">Enviar por WhatsApp</a>
+<span style="font-size:13px;opacity:.7">WhatsApp de ejemplo: +54 9 3541 00-0000</span>
+</form>
+</div></section>
+<section class="sec loc" id="ubicacion"><div class="w">
+<div class="reveal"><p class="k">Ubicación</p><h2>Estamos <em>en el centro</em>.</h2><p style="color:var(--mut)">Av. San Martín 000, Villa Carlos Paz. Martes a sábado de 9 a 20 h.</p><p style="color:var(--mut);font-size:14px">Dirección de ejemplo.</p></div>
+<div class="ph reveal"><img src="img/unas.jpg" alt="Detalle de manicura" loading="lazy"></div>
+</div></section>
+</main>
+<footer><div class="w"><span>© Studio Alma · Villa Carlos Paz</span><span>Sitio de demostración · Fotos: Unsplash</span></div></footer>
+
+<script>
+(function(){
+function safe(fn,n){try{fn()}catch(e){console.warn(n,e)}}
+var $=function(s){return document.querySelector(s)};
+setTimeout(function(){$('#splash').classList.add('out')},1100);
+safe(function(){
+var S=[["Perfilado de cejas","30 min · con pinza e hilo","$9.000"],["Laminado de cejas","45 min · incluye tinte","$16.000"],["Lifting de pestañas","60 min · dura 6 a 8 semanas","$18.000"],["Extensiones pelo a pelo","90 min · set completo","$28.000"],["Esmaltado semipermanente","45 min · manos","$12.000"],["Limpieza facial profunda","60 min · con hidratación","$22.000"]];
+$('#list').innerHTML=S.map(function(s,i){return '<div class="sv reveal" style="transition-delay:'+(i%2)*.1+'s"><b>'+s[0]+'</b><em>'+s[2]+'</em><span>'+s[1]+'</span></div>'}).join('');
+var srv=$('#srv');srv.innerHTML=S.map(function(s){return '<option>'+s[0]+'</option>'}).join('');
+var go=$('#go');function upd(){var n=$('#nom').value.trim();var t='Hola! '+(n?'Soy '+n+'. ':'')+'Quiero un turno para '+srv.value+' el '+$('#dia').value+'.';go.href='https://wa.me/5493541000000?text='+encodeURIComponent(t)}
+$('#f').addEventListener('input',upd);$('#f').addEventListener('change',upd);$('#f').addEventListener('submit',function(e){e.preventDefault()});upd();
+},'content');
+safe(function(){
+var els=document.querySelectorAll('.reveal');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0.05});
+els.forEach(function(e){io.observe(e)});
+setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},6000);
+},'reveal');
+safe(function(){
+var hero=$('#hero'),hph=$('#hph'),hc=$('#hcnt'),deck=$('#deck'),cards=document.querySelectorAll('#cards figure'),txts=document.querySelectorAll('#dtxt .t'),pars=document.querySelectorAll('[data-par]'),nav=$('#nav');
+function p01(el){var r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/h))}
+var dc=0,last=-1;
+function tick(){
+nav.classList.toggle('solid',scrollY>40);
+var p=p01(hero);
+hph.style.transform='rotateX('+(p*28)+'deg) scale('+(1-p*.28)+') translateY('+(p*-6)+'%)';hph.style.borderRadius=(p*40)+'px';
+hc.style.transform='translateY('+(-p*24)+'vh)';hc.style.opacity=1-p*1.5;
+var d=p01(deck);dc+=(d-dc)*.1;var n=cards.length,pos=dc*(n-.6);
+cards.forEach(function(c,i){var k=pos-i;var z,ry,x,o,rz;
+if(k<0){z=k*90;x=-k*26;ry=-k*-8;rz=-k*3;o=1-Math.min(1,-k*.35)}else{z=k*260;x=-k*120;ry=k*-38;rz=k*-8;o=1-Math.min(1,k*1.4)}
+c.style.transform='translate3d('+x+'px,'+(k<0?-k*-12:k*-40)+'px,'+z+'px) rotateY('+ry+'deg) rotateZ('+rz+'deg)';c.style.opacity=Math.max(0,o).toFixed(3);c.style.zIndex=String(100-i)});
+var idx=Math.min(n-1,Math.max(0,Math.round(pos)));if(idx!==last){txts.forEach(function(t,i){t.classList.toggle('on',i===idx)});last=idx}
+pars.forEach(function(el){var r=el.parentElement.getBoundingClientRect();el.style.transform='translateY('+(r.top*-(+el.dataset.par))+'px)'});
+requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+},'scroll3d');
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
