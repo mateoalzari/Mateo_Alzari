@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller Sierra Motor · Mecánica en Villa Carlos Paz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111315;--bg2:#181b1e;--txt:#eef0f2;--mut:rgba(238,240,242,.7);--dim:rgba(238,240,242,.45);--acc:#ff6a1a;--line:rgba(238,240,242,.12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;color:var(--txt);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;background:var(--bg)}
+h1,h2,h3{font-family:Archivo,sans-serif;font-weight:900;line-height:.95;margin:0 0 .35em;letter-spacing:-.02em;text-transform:uppercase}
+h2{font-size:clamp(40px,6.4vw,92px)}
+h3{font-size:24px;letter-spacing:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+.k{font:700 13px "Archivo Narrow",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);margin:0 0 16px}
+.w{max-width:1240px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;background:var(--acc);color:#140a03;font:700 15px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;clip-path:polygon(0 0,100% 0,100% 70%,92% 100%,0 100%);transition:transform .3s,background .3s}
+.btn:hover{transform:translateY(-2px);background:#ff8443}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--txt)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .4s}
+nav.solid{background:rgba(17,19,21,.86);backdrop-filter:blur(14px)}
+nav .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+nav b{font:900 22px Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
+nav b i{color:var(--acc);font-style:normal}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--mut);font:600 14px "Archivo Narrow",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+nav .btn{min-height:42px;padding:0 18px;font-size:13px}
+@media(max-width:860px){nav ul{display:none}}
+@media(max-width:480px){nav b{font-size:18px}nav .btn{padding:0 12px;font-size:12px}}
+.prog{position:fixed;top:0;left:0;height:3px;z-index:41;background:var(--acc);width:0}
+.demo{position:fixed;bottom:14px;left:14px;z-index:40;font-size:12px;color:var(--dim);background:rgba(17,19,21,.75);padding:6px 10px;border-radius:6px;backdrop-filter:blur(6px)}
+
+/* HERO: la foto se aleja desde un primer plano y aparece el texto */
+.hero{height:210vh;position:relative}
+.hero .stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:url(img/hero.jpg) 55% 40%/cover;will-change:transform,filter}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,19,21,.92) 0%,rgba(17,19,21,.55) 45%,rgba(17,19,21,.1));}
+.hero .cnt{position:absolute;inset:0;display:flex;align-items:center;padding-top:60px}
+.hero .cnt .w{width:100%}
+@media(max-width:700px){.hero .cnt{align-items:flex-end;padding-bottom:9vh}.stats{display:none!important}.hero h1{font-size:44px}.hero .shade{background:linear-gradient(180deg,rgba(17,19,21,.35),rgba(17,19,21,.92) 70%)}}
+.hero h1{font-size:clamp(44px,6.2vw,96px);max-width:11ch}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{font-size:clamp(17px,2vw,20px);color:var(--mut);max-width:40ch;margin:0 0 28px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:36px;margin-top:40px;flex-wrap:wrap}
+.stats div{font:500 14px "Archivo Narrow",sans-serif;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.stats b{display:block;font:900 40px Archivo,sans-serif;color:var(--txt)}
+.stripe{position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(-45deg,var(--acc) 0 18px,#111315 18px 36px);opacity:.9}
+
+/* SERVICIOS: carrusel cilíndrico en 3D que gira con el scroll */
+.ring{height:440vh;position:relative;background:var(--bg2)}
+.ring .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr;padding-top:96px}
+.ring .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.ring .head p{color:var(--mut);max-width:36ch;margin:0}
+.scene{position:relative;perspective:1600px;display:grid;place-items:center}
+.cyl{position:relative;width:min(48vw,640px);aspect-ratio:4/3;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.face img{width:100%;height:100%;object-fit:cover;opacity:.88}
+.face .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 24px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.88))}
+.face .cap h3{margin:0 0 2px}
+.face .cap p{margin:0;font-size:15px;color:var(--mut)}
+.face .tag{position:absolute;top:16px;left:16px;background:var(--acc);color:#140a03;font:700 12px "Archivo Narrow",sans-serif;letter-spacing:.14em;padding:5px 10px;text-transform:uppercase}
+@media(max-width:760px){.cyl{width:78vw}.ring .stage{padding-top:84px}}
+
+/* PROCESO */
+.sec{padding:130px 0}
+.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:46px;background:var(--line)}
+.proc div{background:var(--bg);padding:32px 26px;position:relative;overflow:hidden}
+.proc b{font:900 64px Archivo,sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--acc);display:block;line-height:1;margin-bottom:14px}
+.proc p{color:var(--mut);margin:0;font-size:16px}
+@media(max-width:900px){.proc{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.proc{grid-template-columns:1fr}}
+
+/* FRANJA con foto en parallax */
+.band{position:relative;height:70vh;min-height:420px;overflow:hidden;display:flex;align-items:center}
+.band img{position:absolute;left:0;width:100%;height:140%;top:-20%;object-fit:cover;will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,19,21,.88),rgba(17,19,21,.3))}
+.band .w{position:relative;z-index:2;width:100%}
+
+/* PRESUPUESTO */
+.quote{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:start}
+form{display:grid;gap:14px;background:var(--bg2);padding:clamp(24px,4vw,40px);border-top:4px solid var(--acc)}
+label{font:600 13px "Archivo Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+input,select,textarea{width:100%;min-height:50px;border:1px solid var(--line);background:#0c0e10;color:var(--txt);padding:12px 14px;font:16px Archivo,sans-serif;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.check{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.check li{padding-left:30px;position:relative;color:var(--mut)}
+.check li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;background:var(--acc);clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
+@media(max-width:860px){.quote{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+footer{padding:60px 0 90px;color:var(--dim);font-size:15px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:30px}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<nav id="nav"><div class="w"><b>Sierra <i>Motor</i></b><ul><li><a href="#servicios">Servicios</a></li><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#presupuesto">Presupuesto</a></li></ul><a class="btn" href="#presupuesto">Presupuesto</a></div></nav>
+<div class="demo">Demo · datos de ejemplo</div>
+<main>
+<section class="hero" id="hero"><div class="stick">
+<div class="bg" id="hbg"></div><div class="shade"></div>
+<div class="cnt" id="hcnt"><div class="w">
+<p class="k">Taller mecánico · Villa Carlos Paz</p>
+<h1>Tu auto, <em>en manos que saben.</em></h1>
+<p>Service, frenos, tren delantero y diagnóstico computarizado. Te mandamos fotos de cada arreglo y el presupuesto antes de tocar nada.</p>
+<div class="acts"><a class="btn" href="#presupuesto">Pedir presupuesto</a><a class="btn ghost" href="#servicios">Ver servicios</a></div>
+<div class="stats"><div><b id="c1">0</b>años en Punilla</div><div><b id="c2">0</b>autos por mes</div><div><b>24 h</b>diagnóstico</div></div>
+</div></div>
+<div class="stripe"></div>
+</div></section>
+
+<section class="ring" id="servicios"><div class="stage">
+<div class="w head"><div><p class="k">Servicios</p><h2 style="margin:0">Lo que hacemos</h2></div><p>Deslizá y el taller gira: cada cara es un servicio con su tiempo estimado.</p></div>
+<div class="scene"><div class="cyl" id="cyl">
+<div class="face"><img src="img/3.jpg" alt="Mecánico con equipo de diagnóstico computarizado"><span class="tag">24 h</span><div class="cap"><h3>Diagnóstico por computadora</h3><p>Escaneo completo y reporte con fotos.</p></div></div>
+<div class="face"><img src="img/2.jpg" alt="Mecánico revisando el aceite del motor"><span class="tag">2 h</span><div class="cap"><h3>Service completo</h3><p>Aceite, filtros, niveles y revisión de 30 puntos.</p></div></div>
+<div class="face"><img src="img/hero.jpg" alt="Auto en el elevador con la rueda desmontada"><span class="tag">3 h</span><div class="cap"><h3>Frenos y tren delantero</h3><p>Pastillas, discos, amortiguadores y alineación.</p></div></div>
+<div class="face"><img src="img/4.jpg" alt="Caja de herramientas con tubos y llaves"><span class="tag">a medida</span><div class="cap"><h3>Mecánica general</h3><p>Distribución, embrague, refrigeración.</p></div></div>
+<div class="face"><img src="img/5.jpg" alt="Mecánico revisando la orden de trabajo junto a un auto"><span class="tag">en el día</span><div class="cap"><h3>Pre-VTV</h3><p>Revisamos todo antes del turno para que pases a la primera.</p></div></div>
+<div class="face"><img src="img/3.jpg" alt="Escáner de diagnóstico conectado al auto"><span class="tag">30 min</span><div class="cap"><h3>Luz de check encendida</h3><p>Te decimos qué es y cuánto sale, sin compromiso.</p></div></div>
+</div></div>
+</div></section>
+
+<section class="sec" id="proceso"><div class="w">
+<p class="k reveal">Cómo trabajamos</p>
+<h2 class="reveal" style="max-width:14ch">Sin sorpresas en la factura</h2>
+<div class="proc">
+<div class="reveal"><b>01</b><h3>Nos escribís</h3><p>Contanos qué le pasa al auto por WhatsApp o con el formulario.</p></div>
+<div class="reveal"><b>02</b><h3>Diagnóstico</h3><p>Lo revisamos y te mandamos fotos y video de lo que encontramos.</p></div>
+<div class="reveal"><b>03</b><h3>Presupuesto</h3><p>Precio cerrado por escrito. No arrancamos sin tu OK.</p></div>
+<div class="reveal"><b>04</b><h3>Entrega</h3><p>Te avisamos cuando está listo, con garantía por escrito.</p></div>
+</div>
+</div></section>
+
+<section class="band"><img id="bimg" src="img/2.jpg" alt="Mecánico trabajando en el motor de un auto"><div class="w">
+<p class="k">Garantía</p><h2 style="max-width:12ch">6 meses de garantía en cada arreglo</h2>
+</div></section>
+
+<section class="sec" id="presupuesto"><div class="w quote">
+<div>
+<p class="k reveal">Presupuesto</p>
+<h2 class="reveal">Pedilo sin moverte de tu casa</h2>
+<p class="reveal" style="color:var(--mut)">Completá los datos y te llega todo armado por WhatsApp. Respondemos el mismo día.</p>
+<ul class="check reveal"><li>Turnos de lunes a sábado</li><li>Retiramos y llevamos el auto en Carlos Paz</li><li>Pagás con transferencia, débito o en cuotas</li></ul>
+</div>
+<form id="qf" class="reveal">
+<div class="two"><div><label for="ma">Marca y modelo</label><input id="ma" required placeholder="Ej: Gol Trend 2016"></div><div><label for="km">Kilómetros</label><input id="km" inputmode="numeric" placeholder="Ej: 95.000"></div></div>
+<div><label for="sv">Servicio</label><select id="sv"><option>Diagnóstico por computadora</option><option>Service completo</option><option>Frenos y tren delantero</option><option>Mecánica general</option><option>Pre-VTV</option></select></div>
+<div><label for="pr">¿Qué le pasa?</label><textarea id="pr" placeholder="Ej: hace ruido al frenar y tira para la izquierda"></textarea></div>
+<button class="btn" type="submit">Enviar por WhatsApp</button>
+</form>
+</div></section>
+</main>
+<footer><div class="w"><span>Taller Sierra Motor · Villa Carlos Paz, Córdoba</span><span>Lunes a viernes 8 a 18 h · Sábados 8 a 13 h</span></div></footer>
+
+<script>
+(function(){
+function safe(fn){try{fn()}catch(e){console.warn(e)}}
+var nav=document.getElementById('nav'),prog=document.getElementById('prog'),hero=document.getElementById('hero'),hbg=document.getElementById('hbg'),hcnt=document.getElementById('hcnt');
+var ring=document.querySelector('.ring'),cyl=document.getElementById('cyl'),faces=[].slice.call(cyl.children),bimg=document.getElementById('bimg');
+var n=faces.length,step=360/n;
+function layout(){var w=cyl.getBoundingClientRect().width,r=Math.round(w/2/Math.tan(Math.PI/n))+40;
+  faces.forEach(function(f,i){f.style.transform='rotateY('+(i*step)+'deg) translateZ('+r+'px)'});cyl.dataset.r=r}
+layout();addEventListener('resize',layout);
+function p01(el){var r=el.getBoundingClientRect(),t=r.height-innerHeight;return t>0?Math.min(1,Math.max(0,-r.top/t)):0}
+var t0=performance.now();
+function frame(now){
+  var y=scrollY,H=document.documentElement.scrollHeight-innerHeight;
+  prog.style.width=(H>0?y/H*100:0)+'%';nav.classList.toggle('solid',y>40);
+  safe(function(){
+    var intro=Math.min(1,(now-t0)/1800),ie=1-Math.pow(1-intro,3),p=p01(hero);
+    hbg.style.transform='scale('+(1.45-ie*.33+p*.12)+') translate3d('+(-p*3)+'%,0,0)';
+    hbg.style.filter='blur('+((1-ie)*8)+'px) brightness('+(1-p*.45)+')';
+    hcnt.style.opacity=Math.min(1,ie*1.4)*(1-p*1.3);hcnt.style.transform='translate3d(0,'+(-p*90)+'px,0)';
+    document.getElementById('c1').textContent=Math.round(ie*18);document.getElementById('c2').textContent=Math.round(ie*120);
+  });
+  safe(function(){
+    var p=p01(ring),r=+cyl.dataset.r;
+    cyl.style.transform='translateZ('+(-r)+'px) rotateX(-4deg) rotateY('+(-p*step*(n-1))+'deg)';
+    faces.forEach(function(f,i){var a=((i*step-p*step*(n-1))%360+540)%360-180;f.style.opacity=Math.max(.15,1-Math.abs(a)/150)});
+  });
+  safe(function(){var r=bimg.parentNode.getBoundingClientRect();var c=(r.top+r.height/2-innerHeight/2)/innerHeight;bimg.style.transform='translate3d(0,'+(c*-90)+'px,0)'});
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+safe(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.05});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})},6000);
+});
+safe(function(){
+  document.getElementById('qf').onsubmit=function(e){e.preventDefault();
+    var m='Hola! Quiero un presupuesto.\nAuto: '+document.getElementById('ma').value+(document.getElementById('km').value?' ('+document.getElementById('km').value+' km)':'')+'\nServicio: '+document.getElementById('sv').value+'\nProblema: '+(document.getElementById('pr').value||'-');
+    window.open('https://wa.me/5493541000000?text='+encodeURIComponent(m),'_blank')};
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Del Puente Barber Club · Villa Carlos Paz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0d0c;--txt:#efe6d8;--mut:rgba(239,230,216,.72);--dim:rgba(239,230,216,.45);--acc:#c9a266;--line:rgba(239,230,216,.13)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;color:var(--txt);font:17px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip;background:var(--bg)}
+h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:.92;margin:0 0 .3em;letter-spacing:.01em}
+h2{font-size:clamp(54px,8vw,120px)}
+h3{font-size:34px}
+a{color:inherit}
+img{display:block;max-width:100%}
+.k{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0 0 16px}
+.w{max-width:1240px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:4px;background:var(--acc);color:#16110a;font:700 15px "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:transform .3s,background .3s}
+.btn:hover{transform:translateY(-2px);background:#dbb87d}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid rgba(239,230,216,.35)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .4s}
+nav.solid{background:rgba(14,13,12,.8);backdrop-filter:blur(14px)}
+nav .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:74px}
+nav b{font-family:"Bebas Neue",sans-serif;font-size:30px;font-weight:400;letter-spacing:.04em;white-space:nowrap}
+nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--mut);font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+nav .btn{min-height:42px;padding:0 18px;font-size:13px}
+@media(max-width:860px){nav ul{display:none}}
+@media(max-width:480px){nav b{font-size:24px}nav .btn{padding:0 12px}}
+.prog{position:fixed;top:0;left:0;height:2px;z-index:41;background:var(--acc);width:0}
+.demo{position:fixed;bottom:14px;left:14px;z-index:40;font-size:12px;color:var(--dim);background:rgba(14,13,12,.7);padding:6px 10px;border-radius:6px;backdrop-filter:blur(6px)}
+
+/* HERO: la foto llega en tiras verticales desde distintas profundidades */
+.hero{height:240vh;position:relative}
+.hero .stick{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1100px}
+.slats{position:absolute;inset:0;display:flex;transform-style:preserve-3d}
+.slat{flex:1;height:100%;background-image:url(img/hero.jpg);background-size:calc(100vw + 2px) 100%;background-position-y:center;will-change:transform,opacity;transform-style:preserve-3d}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,13,12,.55),rgba(14,13,12,.15) 45%,rgba(14,13,12,.9));pointer-events:none}
+.hero .cnt{position:absolute;left:0;right:0;bottom:11vh;z-index:2}
+.hero h1{font-size:clamp(76px,13vw,200px);text-shadow:0 6px 50px rgba(0,0,0,.6)}
+.hero h1 span{display:block;color:var(--acc)}
+.hero p{font-size:clamp(17px,2vw,20px);color:var(--mut);max-width:40ch;margin:0 0 28px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero .intro{position:absolute;inset:0;display:grid;place-items:center;z-index:3;pointer-events:none}
+.hero .intro span{font-family:"Bebas Neue",sans-serif;font-size:clamp(40px,7vw,90px);letter-spacing:.3em;color:var(--acc)}
+
+/* CARTA: servicios con fotos que se inclinan en 3D */
+.sec{padding:130px 0}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:40px}
+.list{border-top:1px solid var(--line)}
+.it{display:grid;grid-template-columns:1fr auto;gap:12px;padding:22px 4px;border-bottom:1px solid var(--line);cursor:default;transition:padding .35s,color .35s}
+.it:hover,.it.on{padding-left:16px;color:var(--acc)}
+.it h3{margin:0;font-size:32px}
+.it small{display:block;color:var(--dim);font-size:15px;margin-top:4px}
+.it b{font-family:"Bebas Neue",sans-serif;font-size:32px;font-weight:400}
+.frame{position:sticky;top:110px;height:min(70vh,600px);perspective:1200px}
+.frame .pic{position:absolute;inset:0;border-radius:6px;overflow:hidden;opacity:0;transform:rotateY(-18deg) rotateX(6deg) translateZ(-120px) scale(.94);transition:opacity .6s,transform .9s cubic-bezier(.2,.7,.2,1);box-shadow:0 50px 90px rgba(0,0,0,.55)}
+.frame .pic.on{opacity:1;transform:none}
+.frame .pic img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.menu{grid-template-columns:1fr}.frame{position:relative;top:0;height:340px;order:-1}}
+
+/* GALERÍA en profundidad */
+.depth{height:360vh;position:relative}
+.depth .stage{position:sticky;top:0;height:100svh;overflow:hidden;perspective:800px;display:grid;place-items:center}
+.depth .ph{position:absolute;width:min(56vw,760px);aspect-ratio:16/10;border-radius:6px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6);will-change:transform,opacity}
+.depth .ph img{width:100%;height:100%;object-fit:cover}
+.depth .ttl{position:absolute;z-index:5;text-align:center;pointer-events:none;padding:40px 60px}
+.depth .ttl::before{content:"";position:absolute;inset:-40px -80px;background:radial-gradient(ellipse at center,rgba(14,13,12,.92) 0%,rgba(14,13,12,.7) 45%,transparent 72%);z-index:-1}
+.depth .ttl h2{font-size:clamp(60px,10vw,150px);text-shadow:0 6px 30px rgba(0,0,0,.95),0 0 80px rgba(0,0,0,.8)}@media(max-width:760px){.depth .ph{width:82vw}}
+
+/* RESERVA */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:clamp(28px,5vw,64px);background:linear-gradient(135deg,rgba(201,162,102,.1),transparent 60%)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.opts button{min-height:46px;padding:0 18px;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--txt);font:500 15px "DM Sans",sans-serif;cursor:pointer;transition:all .3s}
+.opts button.on{background:var(--acc);color:#16110a;border-color:var(--acc)}
+.lab{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:6px 0 10px}
+@media(max-width:860px){.book{grid-template-columns:1fr}}
+footer{padding:60px 0 90px;color:var(--dim);font-size:15px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:30px}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<nav id="nav"><div class="w"><b>Del Puente</b><ul><li><a href="#carta">Servicios</a></li><li><a href="#club">El club</a></li><li><a href="#reservar">Reservar</a></li></ul><a class="btn" href="#reservar">Reservar</a></div></nav>
+<div class="demo">Demo · datos de ejemplo</div>
+<main>
+<section class="hero" id="hero"><div class="stick">
+<div class="slats" id="slats"></div>
+<div class="shade"></div>
+<div class="cnt" id="hcnt"><div class="w">
+<p class="k">Barbería · Villa Carlos Paz</p>
+<h1>Del Puente<span>Barber Club</span></h1>
+<p>Cortes, fades y barba a navaja con toalla caliente. Reservás desde el celular y no esperás ni un minuto.</p>
+<div class="acts"><a class="btn" href="#reservar">Reservar turno</a><a class="btn ghost" href="#carta">Ver precios</a></div>
+</div></div>
+</div></section>
+
+<section class="sec" id="carta"><div class="w">
+<p class="k reveal">La carta</p>
+<h2 class="reveal">Servicios</h2>
+<div class="menu">
+<div class="list" id="list">
+<div class="it on" data-i="0"><div><h3>Corte clásico</h3><small>Tijera y máquina, lavado y peinado.</small></div><b>$12.000</b></div>
+<div class="it" data-i="1"><div><h3>Fade + diseño</h3><small>Degradado a medida, líneas y terminación a navaja.</small></div><b>$14.000</b></div>
+<div class="it" data-i="2"><div><h3>Barba a navaja</h3><small>Toalla caliente, perfilado y aceite.</small></div><b>$9.000</b></div>
+<div class="it" data-i="3"><div><h3>Combo completo</h3><small>Corte + barba + bebida de la casa.</small></div><b>$19.000</b></div>
+</div>
+<div class="frame" id="frame">
+<div class="pic on"><img src="img/2.jpg" alt="Barbero cortando el pelo a un cliente"></div>
+<div class="pic"><img src="img/3.jpg" alt="Cliente en el sillón de la barbería"></div>
+<div class="pic"><img src="img/4.jpg" alt="Navajas y brocha de afeitar sobre una toalla"></div>
+<div class="pic"><img src="img/hero.jpg" alt="Interior de la barbería con sillones y paredes de ladrillo"></div>
+</div>
+</div>
+</div></section>
+
+<section class="depth" id="club"><div class="stage" id="dstage">
+<div class="ph"><img src="img/5.jpg" alt="Poste de barbería iluminado"></div>
+<div class="ph"><img src="img/2.jpg" alt="Barbero trabajando"></div>
+<div class="ph"><img src="img/4.jpg" alt="Herramientas de barbería"></div>
+<div class="ph"><img src="img/3.jpg" alt="Espejos y sillón"></div>
+<div class="ttl" id="dttl"><p class="k">El club</p><h2>Música, café<br>y buena charla</h2></div>
+</div></section>
+
+<section class="sec" id="reservar"><div class="w">
+<div class="book reveal">
+<div>
+<p class="k">Turnos</p>
+<h2 style="font-size:clamp(50px,7vw,96px)">Reservá tu lugar</h2>
+<p style="color:var(--mut)">Elegí servicio y barbero. Te llega el pedido armado por WhatsApp y te confirmamos el horario.</p>
+</div>
+<div>
+<p class="lab">Servicio</p>
+<div class="opts" id="o1"><button type="button" class="on">Corte clásico</button><button type="button">Fade + diseño</button><button type="button">Barba a navaja</button><button type="button">Combo completo</button></div>
+<p class="lab">Barbero</p>
+<div class="opts" id="o2"><button type="button" class="on">El que esté libre</button><button type="button">Nico</button><button type="button">Tomi</button></div>
+<p class="lab">Cuándo</p>
+<div class="opts" id="o3"><button type="button" class="on">Hoy</button><button type="button">Mañana</button><button type="button">Este sábado</button></div>
+<a class="btn" id="go" href="#" style="margin-top:10px">Reservar por WhatsApp</a>
+</div>
+</div>
+</div></section>
+</main>
+<footer><div class="w"><span>Del Puente Barber Club · Villa Carlos Paz, Córdoba</span><span>Martes a sábado · 10 a 21 h</span></div></footer>
+
+<script>
+(function(){
+function safe(fn){try{fn()}catch(e){console.warn(e)}}
+var N=innerWidth<700?7:12,slats=document.getElementById('slats'),list=[];
+for(var i=0;i<N;i++){var s=document.createElement('div');s.className='slat';s.style.backgroundPositionX=(-i*(innerWidth/N))+'px';s.dataset.z=(Math.sin(i*2.3)*0.5+0.5);slats.appendChild(s);list.push(s)}
+addEventListener('resize',function(){list.forEach(function(s,i){s.style.backgroundPositionX=(-i*(innerWidth/N))+'px'})});
+var nav=document.getElementById('nav'),prog=document.getElementById('prog'),hero=document.getElementById('hero'),hcnt=document.getElementById('hcnt');
+var depth=document.getElementById('club'),dph=[].slice.call(document.querySelectorAll('#dstage .ph')),dttl=document.getElementById('dttl');
+var t0=performance.now();
+function p01(el){var r=el.getBoundingClientRect(),t=r.height-innerHeight;return t>0?Math.min(1,Math.max(0,-r.top/t)):0}
+function ease(x){return 1-Math.pow(1-x,3)}
+function frame(now){
+  var y=scrollY,H=document.documentElement.scrollHeight-innerHeight;
+  prog.style.width=(H>0?y/H*100:0)+'%';nav.classList.toggle('solid',y>40);
+  safe(function(){
+    // al cargar, las tiras llegan solas; al hacer scroll se separan en profundidad
+    var intro=ease(Math.min(1,(now-t0)/1600)),p=p01(hero);
+    list.forEach(function(s,i){
+      var z=+s.dataset.z,delay=i/N*.35,a=ease(Math.min(1,Math.max(0,(intro-delay)/(1-delay+.001))));
+      var out=p*p;
+      var ty=(1-a)*(i%2?-110:110),tz=-(1-a)*600 - out*(200+z*900),ry=(i-N/2)*out*7;
+      s.style.transform='translate3d(0,'+ty+'%,'+tz+'px) rotateY('+ry+'deg)';
+      s.style.opacity=Math.min(1,a*1.2)*(1-out*.85);
+    });
+    hcnt.style.transform='translate3d(0,'+(-p*120)+'px,0)';hcnt.style.opacity=1-p*1.4;
+  });
+  safe(function(){
+    var p=p01(depth),n=dph.length;
+    dph.forEach(function(ph,i){
+      var d=p*(n+.6)-i; // cada foto viaja de lejos hacia la cámara
+      var z=-1300+d*950, x=(i%2?1:-1)*(innerWidth<760?14:27), yy=(i%3-1)*12;
+      ph.style.transform='translate3d('+x+'vw,'+yy+'vh,'+z+'px) rotateY('+((i%2?-1:1)*14)+'deg)';
+      ph.style.opacity=z>120?Math.max(0,1-(z-120)/280):Math.max(0,Math.min(1,(z+1300)/450));
+    });
+    dttl.style.opacity=Math.max(0,1-Math.abs(p-.5)*2.2);
+  });
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+safe(function(){
+  var its=[].slice.call(document.querySelectorAll('#list .it')),pics=[].slice.call(document.querySelectorAll('#frame .pic'));
+  function show(i){its.forEach(function(x,j){x.classList.toggle('on',j===i)});pics.forEach(function(x,j){x.classList.toggle('on',j===i)})}
+  its.forEach(function(it,i){it.addEventListener('mouseenter',function(){show(i)});it.addEventListener('click',function(){show(i)})});
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&innerWidth<860)show(+e.target.dataset.i)})},{rootMargin:'-45% 0px -45% 0px'});
+  its.forEach(function(it){io2.observe(it)});
+});
+safe(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.05});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})},6000);
+});
+safe(function(){
+  var pick={};
+  ['o1','o2','o3'].forEach(function(id){var bs=document.querySelectorAll('#'+id+' button');pick[id]=bs[0].textContent;
+    bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.classList.remove('on')});b.classList.add('on');pick[id]=b.textContent}})});
+  document.getElementById('go').onclick=function(e){e.preventDefault();
+    var m='Hola! Quiero reservar: '+pick.o1+' con '+pick.o2+', para '+pick.o3.toLowerCase()+'. ¿Qué horarios tienen?';
+    window.open('https://wa.me/5493541000000?text='+encodeURIComponent(m),'_blank')};
+});
+})();
+</script>
+</body>
+</html>
