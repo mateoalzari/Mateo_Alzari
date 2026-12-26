@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonrisa Serrana · Odontología en Villa Carlos Paz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8f7;--ink:#10231f;--mut:#4d625d;--dim:#7d908b;--acc:#0f8f7a;--acc2:#d9efe9;--line:rgba(16,35,31,.12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;background:var(--bg)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.02;margin:0 0 .4em;letter-spacing:-.01em}
+h2{font-size:clamp(38px,5.6vw,72px)}
+h3{font-size:26px}
+em{font-style:italic;color:var(--acc)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);font-weight:600;margin:0 0 16px}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none;border:0;font:600 16px Inter,sans-serif;cursor:pointer;transition:transform .3s,background .3s}
+.btn:hover{transform:translateY(-2px);background:#0b7a68}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .4s,box-shadow .4s}
+nav.solid{background:rgba(246,248,247,.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:74px}
+nav b{font-family:Fraunces,serif;font-size:24px;font-weight:600;white-space:nowrap}
+nav b i{color:var(--acc);font-style:normal}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--mut);font-size:15px}
+nav .btn{min-height:42px;padding:0 20px;font-size:15px}
+@media(max-width:860px){nav ul{display:none}}
+@media(max-width:480px){nav b{font-size:20px}nav .btn{padding:0 14px;font-size:14px}}
+.prog{position:fixed;top:0;left:0;height:3px;z-index:41;background:var(--acc);width:0}
+.demo{position:fixed;bottom:14px;left:14px;z-index:40;font-size:12px;color:var(--mut);background:rgba(255,255,255,.8);padding:6px 10px;border-radius:8px;backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+
+/* HERO: la foto se abre como un círculo que crece al hacer scroll */
+.hero{height:230vh;position:relative}
+.hero .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.hero .ph{position:absolute;inset:0;background:url(img/hero.jpg) center 30%/cover;clip-path:circle(18% at 72% 52%);will-change:clip-path,transform}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,35,31,.75),rgba(16,35,31,.15) 60%);opacity:var(--o,0)}
+.hero .txt{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(46px,7.4vw,104px);max-width:11ch;transition:color .2s}
+.hero p{font-size:clamp(17px,2vw,20px);color:var(--mut);max-width:38ch;margin:0 0 28px;transition:color .2s}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero.dark h1{color:#fff}.hero.dark p{color:rgba(255,255,255,.85)}.hero.dark .k{color:#8fe3d2}.hero.dark .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+.hero .badge{position:absolute;right:6%;bottom:10vh;z-index:2;background:#fff;border-radius:18px;padding:16px 20px;box-shadow:0 20px 50px rgba(16,35,31,.18);font-size:14px;color:var(--mut);max-width:240px}
+.hero .badge strong{display:block;font-family:Fraunces,serif;font-size:30px;color:var(--ink);font-weight:600}
+@media(max-width:760px){.hero .ph{clip-path:circle(15% at 86% 91%)}.hero .badge{display:none}.hero .txt{padding-top:40px}}
+
+/* TRATAMIENTOS: tarjetas que giran en 3D, una por una */
+.flip{height:420vh;position:relative;background:var(--ink);color:#eaf4f1}
+.flip .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:40px;max-width:1200px;margin:0 auto;padding:0 24px}
+.flip h2{color:#fff}
+.flip .lead{color:rgba(234,244,241,.72);max-width:34ch}
+.flip .dots{display:flex;gap:8px;margin-top:26px}
+.flip .dots i{width:34px;height:3px;border-radius:2px;background:rgba(255,255,255,.18);transition:background .4s}
+.flip .dots i.on{background:#3fd1b5}
+.deck{position:relative;height:min(68vh,560px);perspective:1400px}
+.card{position:absolute;inset:0;border-radius:26px;overflow:hidden;transform-style:preserve-3d;backface-visibility:hidden;box-shadow:0 40px 80px rgba(0,0,0,.45);will-change:transform,opacity}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 28px;background:linear-gradient(180deg,transparent,rgba(8,20,17,.9))}
+.card .cap h3{color:#fff;margin:0 0 4px}
+.card .cap p{margin:0;color:rgba(255,255,255,.8);font-size:15px}
+.card .n{position:absolute;top:20px;left:22px;font-family:Fraunces,serif;font-size:15px;color:#fff;background:rgba(0,0,0,.35);padding:4px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+@media(max-width:860px){.flip .stage{grid-template-columns:1fr;align-content:center;gap:24px}.deck{height:52vh}.flip h2{font-size:38px}}
+
+/* PRIMERA CONSULTA */
+.sec{padding:130px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
+.step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;transition:transform .4s,box-shadow .4s}
+.step:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(16,35,31,.1)}
+.step b{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--acc2);color:var(--acc);font-family:Fraunces,serif;font-size:20px;margin-bottom:16px}
+.step p{color:var(--mut);margin:0}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+
+/* OBRAS SOCIALES / PARALLAX */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.pimg{border-radius:28px;overflow:hidden;height:560px;position:relative}
+.pimg img{position:absolute;left:0;width:100%;height:125%;object-fit:cover;top:-12%;will-change:transform}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 30px}
+.chips span{padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:15px}
+@media(max-width:860px){.split{grid-template-columns:1fr}.pimg{height:380px}}
+
+/* TURNOS */
+.turno{background:linear-gradient(160deg,#0f8f7a,#0b5f52);color:#fff;border-radius:34px;padding:clamp(30px,6vw,70px);display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.turno h2{color:#fff}
+.turno p{color:rgba(255,255,255,.82)}
+form{display:grid;gap:14px}
+label{font-size:14px;color:rgba(255,255,255,.85)}
+input,select{width:100%;min-height:50px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;padding:0 16px;font:16px Inter,sans-serif}
+select option{color:#10231f}
+input::placeholder{color:rgba(255,255,255,.6)}
+.turno .btn{background:#fff;color:var(--acc)}
+.turno .btn:hover{background:#e8fbf6}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{min-height:42px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:500 15px Inter,sans-serif;cursor:pointer}
+.slots button.on{background:#fff;color:var(--acc)}
+@media(max-width:860px){.turno{grid-template-columns:1fr}}
+footer{padding:60px 0 90px;color:var(--mut);font-size:15px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:30px}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<nav id="nav"><div class="w"><b>Sonrisa <i>Serrana</i></b><ul><li><a href="#tratamientos">Tratamientos</a></li><li><a href="#consulta">Primera consulta</a></li><li><a href="#coberturas">Coberturas</a></li><li><a href="#turnos">Turnos</a></li></ul><a class="btn" href="#turnos">Pedir turno</a></div></nav>
+<div class="demo">Demo · datos de ejemplo</div>
+<main>
+<section class="hero" id="hero"><div class="stick">
+<div class="ph" id="hph"></div>
+<div class="txt"><div class="w">
+<p class="k">Odontología integral · Villa Carlos Paz</p>
+<h1>Una sonrisa que da gusto mostrar.</h1>
+<p>Limpiezas, ortodoncia, implantes y estética dental con turnos que se piden en un minuto. Sin esperas eternas, sin sorpresas en el presupuesto.</p>
+<div class="acts"><a class="btn" href="#turnos">Pedir turno</a><a class="btn ghost" href="#tratamientos">Ver tratamientos</a></div>
+</div></div>
+<div class="badge"><strong>Urgencias</strong>Atención en el día para dolor, golpes o roturas.</div>
+</div></section>
+
+<section class="flip" id="tratamientos"><div class="stage">
+<div>
+<p class="k" style="color:#3fd1b5">Tratamientos</p>
+<h2>Todo lo que tu boca necesita, <em style="color:#3fd1b5">en un solo lugar.</em></h2>
+<p class="lead" id="flead">Deslizá para recorrer cada tratamiento.</p>
+<div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+</div>
+<div class="deck" id="deck">
+<div class="card"><img src="img/4.jpg" alt="Control odontológico con espejo bucal"><span class="n">01</span><div class="cap"><h3>Control y limpieza</h3><p>Revisión completa, limpieza con ultrasonido y flúor. 40 minutos.</p></div></div>
+<div class="card"><img src="img/2.jpg" alt="Paciente en el sillón durante una radiografía"><span class="n">02</span><div class="cap"><h3>Radiografía digital</h3><p>Diagnóstico al instante en pantalla, con mucha menos radiación.</p></div></div>
+<div class="card"><img src="img/3.jpg" alt="Tratamiento de estética dental"><span class="n">03</span><div class="cap"><h3>Estética y blanqueamiento</h3><p>Carillas, blanqueamiento y diseño de sonrisa.</p></div></div>
+<div class="card"><img src="img/5.jpg" alt="Odontólogo explicando un tratamiento con un modelo dental"><span class="n">04</span><div class="cap"><h3>Implantes y ortodoncia</h3><p>Plan a medida explicado con modelo y presupuesto por escrito.</p></div></div>
+</div>
+</div></section>
+
+<section class="sec" id="consulta"><div class="w">
+<p class="k reveal">Primera consulta</p>
+<h2 class="reveal" style="max-width:16ch">Tu primera visita, <em>paso a paso.</em></h2>
+<div class="steps">
+<div class="step reveal"><b>1</b><h3>Pedís turno online</h3><p>Elegís día y horario desde el celular. Te confirmamos por WhatsApp.</p></div>
+<div class="step reveal"><b>2</b><h3>Diagnóstico completo</h3><p>Revisión, radiografía digital y fotos para que veas lo mismo que nosotros.</p></div>
+<div class="step reveal"><b>3</b><h3>Presupuesto claro</h3><p>Te llevás el plan por escrito, con opciones y formas de pago.</p></div>
+</div>
+</div></section>
+
+<section class="sec" id="coberturas" style="padding-top:0"><div class="w split">
+<div class="pimg reveal"><img id="pimg" src="img/hero.jpg" alt="Consultorio odontológico con dos profesionales atendiendo"></div>
+<div>
+<p class="k reveal">Coberturas</p>
+<h2 class="reveal">Trabajamos con <em>tu obra social.</em></h2>
+<p class="reveal" style="color:var(--mut)">Consultá por tu plan antes de venir. También atendemos de forma particular con cuotas sin interés.</p>
+<div class="chips reveal"><span>Apross</span><span>OSDE</span><span>Swiss Medical</span><span>Sancor Salud</span><span>Galeno</span><span>Particular</span></div>
+<a class="btn reveal" href="#turnos">Consultar cobertura</a>
+</div>
+</div></section>
+
+<section class="sec" id="turnos" style="padding-top:20px"><div class="w">
+<div class="turno reveal">
+<div>
+<p class="k" style="color:#bff5ea">Turnos online</p>
+<h2>Pedí tu turno en un minuto.</h2>
+<p>Completá estos datos y te llega el pedido armado por WhatsApp. Respondemos en el día.</p>
+</div>
+<form id="tf">
+<div><label for="nom">Nombre</label><input id="nom" required placeholder="Tu nombre"></div>
+<div><label for="mot">Motivo</label><select id="mot"><option>Control y limpieza</option><option>Dolor / urgencia</option><option>Estética o blanqueamiento</option><option>Ortodoncia</option><option>Implantes</option></select></div>
+<div><label>Horario preferido</label><div class="slots" id="slots"><button type="button" class="on">Mañana</button><button type="button">Mediodía</button><button type="button">Tarde</button></div></div>
+<button class="btn" type="submit">Enviar por WhatsApp</button>
+</form>
+</div>
+</div></section>
+</main>
+<footer><div class="w"><span>Sonrisa Serrana · Odontología integral · Villa Carlos Paz, Córdoba</span><span>Lunes a viernes 9 a 20 h · Sábados 9 a 13 h</span></div></footer>
+
+<script>
+(function(){
+function safe(fn){try{fn()}catch(e){console.warn(e)}}
+var nav=document.getElementById('nav'),prog=document.getElementById('prog');
+var hero=document.getElementById('hero'),hph=document.getElementById('hph');
+var flip=document.querySelector('.flip'),cards=[].slice.call(document.querySelectorAll('#deck .card')),dots=[].slice.call(document.querySelectorAll('#dots i'));
+var pimg=document.getElementById('pimg');
+var mobile=matchMedia('(max-width:760px)');
+function prog01(el){var r=el.getBoundingClientRect();var t=r.height-innerHeight;return t>0?Math.min(1,Math.max(0,-r.top/t)):0}
+function frame(){
+  var y=scrollY,H=document.documentElement.scrollHeight-innerHeight;
+  prog.style.width=(H>0?y/H*100:0)+'%';
+  nav.classList.toggle('solid',y>40);
+  safe(function(){
+    var p=prog01(hero),e=1-Math.pow(1-p,2);
+    var r0=mobile.matches?15:18,cx=mobile.matches?86:72,cy=mobile.matches?91:52;
+    var rad=r0+e*(150-r0);
+    hph.style.clipPath='circle('+rad+'% at '+(cx+(50-cx)*e)+'% '+(cy+(50-cy)*e)+'%)';
+    hph.style.transform='scale('+(1.08-e*.08)+')';
+    hph.style.setProperty('--o',Math.min(1,e*1.6).toFixed(2));
+    hero.classList.toggle('dark',e>.45);
+  });
+  safe(function(){
+    var p=prog01(flip)*(cards.length-.001),idx=Math.floor(p);
+    cards.forEach(function(c,i){
+      var d=p-i;
+      if(d<0){ // por venir: apilada detrás
+        var k=Math.min(-d,3);
+        c.style.transform='translate3d('+(k*26)+'px,'+(k*-18)+'px,'+(-k*120)+'px) rotateY('+(-k*6)+'deg)';
+        c.style.opacity=Math.max(0,1-k*.28);c.style.zIndex=10-i;
+      }else if(d<1){ // activa: gira y se va
+        var t=Math.max(0,(d-.55)/.45);
+        c.style.transform='translate3d('+(-t*60)+'%,0,'+(t*160)+'px) rotateY('+(t*-75)+'deg)';
+        c.style.opacity=1-t;c.style.zIndex=20;
+      }else{c.style.opacity=0;c.style.zIndex=0}
+    });
+    dots.forEach(function(dd,i){dd.classList.toggle('on',i===idx)});
+  });
+  safe(function(){var r=pimg.parentNode.getBoundingClientRect();var c=(r.top+r.height/2-innerHeight/2)/innerHeight;pimg.style.transform='translate3d(0,'+(c*-60)+'px,0)'});
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+safe(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.05});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})},6000);
+});
+safe(function(){
+  var sl=document.querySelectorAll('#slots button'),pick='Mañana';
+  sl.forEach(function(b){b.onclick=function(){sl.forEach(function(x){x.classList.remove('on')});b.classList.add('on');pick=b.textContent}});
+  document.getElementById('tf').onsubmit=function(ev){ev.preventDefault();
+    var m='Hola! Soy '+document.getElementById('nom').value+'. Quiero pedir un turno para: '+document.getElementById('mot').value+'. Horario preferido: '+pick+'.';
+    window.open('https://wa.me/5493541000000?text='+encodeURIComponent(m),'_blank');};
+});
+})();
+</script>
+</body>
+</html>

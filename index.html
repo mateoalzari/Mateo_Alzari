@@ -1,62 +1,246 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mateo Alzari | Dev & Marketing Specialist</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mateo Alzari · Webs y sistemas para negocios</title>
+<meta name="description" content="Páginas web y sistemas para negocios de Villa Carlos Paz: webs para cabañas, restaurantes, estética, consultorios y más, con botón de WhatsApp. Sistemas de turnos, stock y caja.">
+<meta property="og:title" content="Mateo Alzari · Webs y sistemas para negocios">
+<meta property="og:description" content="Páginas web y sistemas para negocios de Villa Carlos Paz.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1622);--ink:light-dark(#0f1b26,#eef3f8);--soft:light-dark(#4a5a69,#a9b8c6);--lake:light-dark(#1557a0,#1d63b3);--deep:light-dark(#0c3a6e,#08223f);--sun:#ffcf3a;--line:light-dark(#dfe6ee,#22344a);--tint:light-dark(#eef4fb,#102236)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
+a{color:inherit}
+::selection{background:var(--sun);color:#0f1b26}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--sun);color:#0f1b26}
+.btn svg{width:20px;height:20px}
+.lead{color:var(--soft);font-size:17px;max-width:62ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
-    <header>
-        <div class="logo">MATEO_ALZARI</div>
-        <nav>
-            <ul>
-                <li><a href="#quien-soy">[SOBRE_MI]</a></li>
-                <li><a href="#servicios">[SERVICIOS]</a></li>
-                <li><a href="#contacto">[CONTACTO]</a></li>
-            </ul>
-        </nav>
-    </header>
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav b{font-family:Archivo,system-ui,sans-serif;font-size:19px;margin-right:auto}
+nav a.l{text-decoration:none;opacity:.85;font-size:15px}
+nav a.l:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+@media(max-width:640px){nav a.l{display:none}}
+</style>
+<nav><div class="wrap"><b>Mateo Alzari</b><a class="l" href="#trabajos">Trabajos</a><a class="l" href="#servicios">Servicios</a><a class="l" href="#como">Cómo trabajo</a><a class="btn wa" href="#contacto">Escribime</a></div></nav>
 
-    <main>
-        <section id="hero" class="brutalist-card">
-            <h1>DESARROLLO DE SOFTWARE <span class="ampersand">&</span> MARKETING DIGITAL</h1>
-            <div class="status-bar">> STATUS: FINALIZANDO CARRERA / MARKETING DIGITAL</div>
-        </section>
+<style>
+.hero{background:var(--deep);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(36px,5.4vw,58px);font-weight:800;margin-bottom:18px}
+.hero p{color:#c9dbef;font-size:18px;max-width:46ch;margin:0 0 28px}
+.hero .txt{padding-bottom:clamp(40px,6vw,88px)}
+.hero .note{display:block;margin-top:16px;font-size:14px;color:#9fbbd9}
+.hero svg.scene{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div class="txt">
+      <h1>Páginas web y sistemas para negocios de Carlos Paz</h1>
+      <p>Para que te encuentren en Google, te escriban ya decididos por WhatsApp y dejes de anotar turnos, stock y caja en un cuaderno.</p>
+      <a class="btn wa" href="#contacto"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg>Consultame por WhatsApp</a>
+      <span class="note">Respondo en el día. Precio de lanzamiento para los primeros 5 negocios.</span>
+    </div>
+    <svg class="scene" viewBox="0 0 600 420" role="img" aria-label="Ilustración del lago San Roque con las sierras de fondo y un celular mostrando una página web">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7cc4"/><stop offset="1" stop-color="#8fc3ea"/></linearGradient>
+        <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d6fb8"/><stop offset="1" stop-color="#0c3a6e"/></linearGradient>
+        <clipPath id="sc"><rect x="372" y="104" width="128" height="250" rx="12"/></clipPath>
+      </defs>
+      <rect x="0" y="40" width="600" height="380" rx="28" fill="url(#sky)"/>
+      <circle cx="150" cy="128" r="40" fill="#ffcf3a"/>
+      <circle cx="150" cy="128" r="58" fill="#ffcf3a" opacity=".18"/>
+      <path d="M0 250 C70 190 120 205 175 170 C230 135 270 180 320 160 C380 135 430 175 480 150 C530 128 570 160 600 150 V300 H0Z" fill="#7fa8cf"/>
+      <path d="M0 275 C60 230 110 245 170 215 C230 186 290 232 350 205 C410 180 470 222 530 200 C560 190 585 200 600 196 V310 H0Z" fill="#4d7fae"/>
+      <path d="M0 300 C80 270 150 285 220 262 C300 238 360 275 440 255 C500 240 560 262 600 252 V320 H0Z" fill="#2c5f8f"/>
+      <path d="M0 305 H600 V392 A28 28 0 0 1 572 420 H28 A28 28 0 0 1 0 392Z" fill="url(#wat)"/>
+      <g stroke="#9fd0f5" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M40 335h70M150 350h50M60 372h40M230 330h60M250 380h70"/></g>
+      <g fill="#0c3a6e"><path d="M280 300l18-26 18 26z"/><rect x="295" y="300" width="6" height="8"/></g>
+      <path d="M210 318h46l-6 9h-34z" fill="#fff"/><path d="M232 318v-26l16 26z" fill="#fff"/><path d="M232 292v26" stroke="#0f1b26" stroke-width="2"/>
+      <ellipse cx="445" cy="392" rx="96" ry="12" fill="#06213f" opacity=".45"/>
+      <rect x="362" y="92" width="148" height="276" rx="22" fill="#0f1b26"/>
+      <rect x="364" y="94" width="144" height="272" rx="20" fill="none" stroke="#3a4a5c" stroke-width="2"/>
+      <g clip-path="url(#sc)">
+        <rect x="372" y="104" width="128" height="250" fill="#fff"/>
+        <rect x="372" y="104" width="128" height="86" fill="#1557a0"/>
+        <path d="M372 170 C400 150 420 160 445 145 C470 132 488 150 500 144 V190 H372Z" fill="#4d7fae"/>
+        <rect x="384" y="120" width="70" height="9" rx="4" fill="#fff"/>
+        <rect x="384" y="135" width="48" height="6" rx="3" fill="#c9dbef"/>
+        <rect x="384" y="202" width="104" height="8" rx="4" fill="#0f1b26"/>
+        <rect x="384" y="216" width="86" height="6" rx="3" fill="#b9c6d3"/>
+        <rect x="384" y="236" width="49" height="40" rx="7" fill="#eef4fb"/>
+        <rect x="439" y="236" width="49" height="40" rx="7" fill="#eef4fb"/>
+        <rect x="384" y="282" width="49" height="40" rx="7" fill="#eef4fb"/>
+        <rect x="439" y="282" width="49" height="40" rx="7" fill="#eef4fb"/>
+        <rect x="384" y="330" width="104" height="18" rx="9" fill="#ffcf3a"/>
+      </g>
+      <circle cx="486" cy="318" r="15" fill="#25d366"/>
+      <path d="M480 318l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+</header>
 
-        <section id="quien-soy" class="brutalist-card">
-            <h2>01. QUIÉN SOY</h2>
-            <p>Soy estudiande de desarrollo de software y actualmente trabajo en marketing digital, cuento con el equipo y con los medios para que tus redes sociales escalen.</p>
-        </section>
+<style>
+.real{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);margin-top:36px}
+.real article{display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:3px solid var(--ink)}
+.real h3{font-size:24px}
+.real .k{font-size:14px;color:var(--soft)}
+.real p{margin:0;color:var(--soft)}
+.real a{font-weight:600;text-underline-offset:4px;margin-top:auto}
+@media(max-width:820px){.real{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="trabajos">
+  <div class="wrap">
+    <h2>Proyectos en funcionamiento</h2>
+    <p class="lead">Sistemas y aplicaciones que ya están andando, con usuarios reales.</p>
+    <div class="real" id="real"></div>
+  </div>
+</section>
 
-        <section id="servicios" class="brutalist-card">
-            <h2>02. SERVICIOS_OFERTADOS</h2>
-            <div class="grid">
-                <article class="service-item">
-                    <h3>DEVELOPMENT</h3>
-                    <p>C#, Python, PhP, entre otros.</p>
-                </article>
-                <article class="service-item">
-                    <h3>MARKETING</h3>
-                    <p>Estrategias avanzadas en Google Ads y Meta Business Suite para escalar tus redes.</p>
-                </article>
-            </div>
-        </section>
+<style>
+.ej{background:var(--tint)}
+.rows{margin-top:32px;border-top:1px solid var(--line)}
+.rows img{width:120px;height:75px;object-fit:cover;object-position:top;border-radius:8px;display:block;background:var(--line)}
+.rows a{display:grid;grid-template-columns:120px minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,2fr) auto;gap:16px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+.rows a:hover{background:var(--bg)}
+.rows .r{font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:21px}
+.rows .n{font-weight:600}
+.rows .d{color:var(--soft);font-size:15px}
+.rows .go{font-weight:600;color:var(--lake);white-space:nowrap}
+.small{font-size:14px;color:var(--soft);margin-top:16px}
+@media(max-width:720px){.rows a{grid-template-columns:96px minmax(0,1fr);column-gap:14px;row-gap:2px}.rows img{width:96px;height:64px;grid-row:1/4}.rows .go{grid-column:2}}
+</style>
+<section class="band ej">
+  <div class="wrap">
+    <h2>Ejemplos por rubro</h2>
+    <p class="lead">Abrí el de tu rubro desde el celular. Así quedaría la web de tu negocio, con tu nombre, tus fotos y tus precios.</p>
+    <div class="rows" id="rows"></div>
+    <p class="small">Son diseños de muestra con nombres inventados, hechos para mostrar cómo funciona cada tipo de web.</p>
+  </div>
+</section>
 
-        <section id="contacto" class="brutalist-card">
-            <h2>03. ESTAMOS_EN_CONTACTO</h2>
-            <p>¿Tienes un proyecto en mente o buscas potenciar tu imágen en redes?</p>
-            <br>
-            <a href="mailto:alzarimateo@gmail.com?subject=Consulta%20desde%20Portafolio" class="brutalist-button">
-                ENVIAR_CORREO_A: ALZARIMATEO@GMAIL.COM
-            </a>
-        </section>
-    </main>
+<style>
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);margin-top:36px}
+.svc div{padding:26px;border-radius:18px;background:var(--tint);display:flex;flex-direction:column;gap:12px}
+.svc div.hl{background:var(--lake);color:#fff}
+.svc div.hl p,.svc div.hl li{color:#d6e6f7}
+.svc h3{font-size:24px}
+.svc .p{font-family:Archivo,system-ui,sans-serif;font-size:34px;font-weight:800;line-height:1}
+.svc .p small{display:block;font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:500;margin-bottom:6px;opacity:.8}
+.svc p{margin:0;color:var(--soft)}
+.svc ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}
+.extra{margin-top:24px;color:var(--soft)}
+@media(max-width:900px){.svc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="servicios">
+  <div class="wrap">
+    <h2>Qué hago y cuánto sale</h2>
+    <p class="lead">Pago único, la web queda a tu nombre. Precios de lanzamiento para los primeros 5 negocios.</p>
+    <div class="svc" id="svc"></div>
+    <p class="extra">Mantenimiento opcional: $15.000 por mes para cambiar precios, fotos y promos cuando lo necesites. El dominio propio (tunegocio.com.ar) se paga aparte, una vez por año.</p>
+  </div>
+</section>
 
-    <footer>
-        <p>TERMINAL_ID: MATEO_ALZARI // UBICACIÓN: ARGENTINA // 2026</p>
-    </footer>
+<style>
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-top:56px}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:var(--sun);color:#0f1b26;font:800 19px/40px Archivo,system-ui,sans-serif;text-align:center}
+.steps li::after{content:"";position:absolute;top:20px;left:52px;right:-12px;height:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font-family:Archivo,system-ui,sans-serif;font-size:20px;margin-bottom:6px}
+.steps span{color:var(--soft);font-size:15px}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps li::after{display:none}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="como" style="padding-top:0">
+  <div class="wrap">
+    <h2>Cómo trabajamos</h2>
+    <ol class="steps">
+      <li><b>Charlamos</b><span>Me contás cómo funciona tu negocio y qué te gustaría resolver. Por WhatsApp o en tu local.</span></li>
+      <li><b>Presupuesto</b><span>Te mando por escrito qué incluye, el precio y la fecha de entrega. Sin letra chica.</span></li>
+      <li><b>Lo armo</b><span>Con una seña del 50%. Vos me pasás fotos, logo y precios, y te muestro avances.</span></li>
+      <li><b>Entrega</b><span>Pagás el resto cuando está online. El primer mes, los cambios chicos van incluidos.</span></li>
+    </ol>
+  </div>
+</section>
 
+<style>
+.cta{background:var(--deep);color:#fff}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center}
+.cta p{color:#c9dbef;margin:14px 0 0;max-width:50ch}
+.cta dl{margin:0;display:grid;gap:14px}
+.cta dt{font-size:14px;color:#9fbbd9}
+.cta dd{margin:0;font-size:19px;font-weight:600}
+.cta dd a{text-underline-offset:4px}
+.cta .btn{margin-top:26px}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center}
+@media(max-width:820px){.cta .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cta" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2>Contame qué necesita tu negocio</h2>
+      <p>Si no sabés si te conviene una web o un sistema, escribime igual: lo vemos juntos y te digo qué tiene sentido para vos.</p>
+      <a class="btn wa" href="#contacto"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Escribir por WhatsApp</a>
+    </div>
+    <dl>
+      <div><dt>WhatsApp</dt><dd><a class="wa" href="#contacto">3541 37-3592</a></dd></div>
+      <div><dt>Email</dt><dd>alzarimateo@gmail.com</dd></div>
+      <div><dt>Zona</dt><dd>Villa Carlos Paz y Córdoba</dd></div>
+    </dl>
+  </div>
+</section>
+<footer>Mateo Alzari · Desarrollador web y de sistemas · Tecnicatura en Desarrollo de Software, Universidad Provincial de Córdoba</footer>
+
+<script>
+{
+const wa='https://wa.me/5493541373592?text='+encodeURIComponent('Hola Mateo, vi tu página y quería consultarte por una web o sistema para mi negocio.');
+
+const real=[
+ {t:'Avenir',k:'Sistema de gestión · Proyecto en equipo',d:'Web y sistema interno para una consultora de higiene y seguridad laboral: usuarios y permisos, ingresos y egresos del personal, tareas, insumos, viáticos, reportes en PDF y estadísticas.'},
+ {t:'App de finanzas personales',k:'Aplicación web · En producción',d:'Registro de gastos con cuotas de tarjeta, gastos fijos, gráficos y varias monedas. Cuenta propia con inicio de sesión y datos sincronizados.',u:'https://bolsillo-gamma.vercel.app',l:'Ver la app'},
+ {t:'Kiosco Ágil',k:'Sistema para comercios',d:'Ventas, stock y caja diaria para kioscos y almacenes. Todo desde la compu o el celular, sin cuadernos ni planillas.',l2:'Demo en vivo a pedido'}
+];
+document.getElementById('real').innerHTML=real.map(p=>`<article><span class="k">${p.k}</span><h3>${p.t}</h3><p>${p.d}</p>${p.u?`<a href="${p.u}" target="_blank" rel="noopener">${p.l}</a>`:p.l2?`<a class="wa" href="#contacto">${p.l2}</a>`:''}</article>`).join('');
+
+const ej=[
+ ['Cabañas','Refugio del Lago','Fotos, precios por temporada y reserva por WhatsApp','cabanas'],
+ ['Alquiler temporario','Mirador Serrano','Departamento con disponibilidad, servicios y consulta directa','alquiler'],
+ ['Parrilla','El Fogón del Lago','Carta por categorías, horarios y reservas','parrilla'],
+ ['Estética','Studio Alma','Servicios con precio y pedido de turno','estetica'],
+ ['Barbería','Del Puente Barber Club','Cortes, precios y turno en dos toques','barberia'],
+ ['Odontología','Sonrisa Serrana','Tratamientos, obras sociales y turnos','odonto'],
+ ['Gimnasio','Pulso Gym','Clases, horarios y planes mensuales','gimnasio'],
+ ['Taller mecánico','Taller Sierra Motor','Servicios, presupuesto y turno para el auto','taller']
+];
+document.getElementById('rows').innerHTML=ej.map(([r,n,d,id])=>`<a href="demos/${id}/"><img src="img/${id}-desk.jpg" alt="" loading="lazy" width="160" height="100"><span class="r">${r}</span><span class="n">${n}</span><span class="d">${d}</span><span class="go">Ver ejemplo</span></a>`).join('');
+
+const svc=[
+ {t:'Landing',p:'$90.000',w:'Lista en 5 a 7 días',d:'Una página con todo lo importante de tu negocio.',i:['Servicios, precios y fotos','Botón de WhatsApp y mapa','Se ve perfecta en el celular']},
+ {t:'Web completa',p:'$180.000',w:'Lista en 10 a 15 días',d:'Varias secciones para mostrar todo lo que ofrecés.',i:['Galería, carta o catálogo','Preparada para aparecer en Google','Hosting del primer año incluido'],hl:1},
+ {t:'Sistema a medida',p:'$250.000',w:'Plazo según el proyecto',d:'Un programa para el día a día de tu negocio.',i:['Turnos y reservas online','Stock, caja y presupuestos','Desde la compu o el celular']}
+];
+document.getElementById('svc').innerHTML=svc.map(s=>`<div${s.hl?' class="hl"':''}><h3>${s.t}</h3><span class="p"><small>Desde</small>${s.p}</span><p>${s.d}</p><ul>${s.i.map(x=>`<li>${x}</li>`).join('')}</ul><p>${s.w}</p></div>`).join('');
+document.querySelectorAll('a.wa').forEach(a=>{a.href=wa;a.target='_blank';a.rel='noopener'});
+}
+</script>
 </body>
 </html>
